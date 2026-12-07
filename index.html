@@ -27,10 +27,49 @@
     <link rel="canonical" href="https://mayurpardeshi88991-ux.github.io/Maharashtra-Edu-Hub/">
     <link rel="icon" type="image/png" href="./images/favicon.png">
     <link rel="stylesheet" href="css/style.css">
+    <script>
+(function () {
+    try {
+        const lastVisit = Number(localStorage.getItem("mayurshalaIntroTime") || 0);
+        if (Date.now() - lastVisit < 24 * 60 * 60 * 1000) {
+            document.documentElement.classList.add("intro-skipped");
+        }
+    } catch (e) {
+        // If storage is unavailable, show the intro.
+    }
+})();
+    </script>
 </head>
 
 <body>
+<!-- MAYURSHALA 24-HOUR WELCOME INTRO -->
+<div id="mayurshalaIntro" class="intro-overlay">
 
+    <button id="skipIntro" class="skip-intro">
+        Skip Intro »
+    </button>
+
+    <div class="intro-glow"></div>
+
+    <div class="intro-curtain intro-curtain-left"></div>
+    <div class="intro-curtain intro-curtain-right"></div>
+
+    <div class="intro-stage">
+        <div class="intro-welcome">
+            <span>🦚</span>
+            <h1>Welcome to Mayurshala</h1>
+            <p>Education for Every Student</p>
+        </div>
+
+        <img
+            class="intro-character"
+            src="./images/mayurshala-intro-character.gif"
+            alt="Mayurshala cartoon welcome character"
+        />
+    </div>
+
+    <div class="intro-bottom-glow"></div>
+</div>
 <header class="header">
     <a href="index.html" class="logo">
         <span class="logo-icon">🦚</span>
