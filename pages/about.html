@@ -2,277 +2,277 @@
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>About Mayurshala | Education for Every Student</title>
+<title>About Mayurshala | Education for Every Student</title>
+<meta name="description" content="Discover Mayurshala, an educational platform supporting Maharashtra Board SSC and HSC students with free learning resources.">
+<meta name="author" content="Mayur Pardeshi">
 
-    <meta name="description" content="Discover Mayurshala, an educational platform supporting Maharashtra Board SSC and HSC students with free learning resources.">
+<link rel="stylesheet" href="../css/style.css">
 
-    <meta name="author" content="Mayur Pardeshi">
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="../css/style.css">
+body {
+    margin: 0;
+    background: #f4f7fc;
+    color: #172b4d;
+    font-family: Arial, sans-serif;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+.ms-header {
+    background: #102d50;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        body {
-            margin: 0;
-            background: #f4f7fc;
-            color: #172b4d;
-            font-family: Arial, sans-serif;
-        }
+.ms-logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
 
-        .ms-header {
-            background: #102d50;
-            color: white;
-            padding: 20px 6%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.ms-nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
 
-        .ms-logo {
-            font-size: 23px;
-            font-weight: 900;
-            letter-spacing: 1px;
-        }
+.ms-nav a:hover {
+    color: #ffad42;
+}
 
-        .ms-nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: bold;
-        }
+.ms-hero {
+    background: linear-gradient(130deg, #102d50, #174d7d);
+    color: white;
+    padding: 75px 7%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
 
-        .ms-nav a:hover {
-            color: #ffad42;
-        }
+.ms-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 35px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+    right: -65px;
+    top: -65px;
+}
 
-        .ms-hero {
-            background: linear-gradient(130deg, #102d50, #174d7d);
-            color: white;
-            padding: 75px 7%;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
+.ms-tag {
+    display: inline-block;
+    color: #ffd08a;
+    border: 1px solid rgba(255,208,138,0.5);
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
 
-        .ms-hero::after {
-            content: "";
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            border: 35px solid rgba(255,255,255,0.06);
-            border-radius: 50%;
-            right: -65px;
-            top: -65px;
-        }
+.ms-hero h1 {
+    font-size: clamp(35px, 7vw, 58px);
+    margin: 22px 0 12px;
+}
 
-        .ms-tag {
-            display: inline-block;
-            color: #ffd08a;
-            border: 1px solid rgba(255,208,138,0.5);
-            border-radius: 30px;
-            padding: 9px 18px;
-            font-size: 13px;
-            letter-spacing: 1px;
-        }
+.ms-hero h1 span {
+    color: #ffad42;
+}
 
-        .ms-hero h1 {
-            font-size: clamp(35px, 7vw, 58px);
-            margin: 22px 0 12px;
-        }
+.ms-hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #e0eaf5;
+    font-size: 17px;
+    line-height: 1.8;
+}
 
-        .ms-hero h1 span {
-            color: #ffad42;
-        }
+.ms-container {
+    width: 88%;
+    max-width: 1100px;
+    margin: 55px auto;
+}
 
-        .ms-hero p {
-            max-width: 650px;
-            margin: auto;
-            color: #e0eaf5;
-            font-size: 17px;
-            line-height: 1.8;
-        }
+.ms-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
 
-        .ms-container {
-            width: 88%;
-            max-width: 1100px;
-            margin: 55px auto;
-        }
+.ms-heading small {
+    color: #e68a21;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        .ms-heading {
-            text-align: center;
-            margin-bottom: 32px;
-        }
+.ms-heading h2 {
+    font-size: 32px;
+    margin: 10px 0;
+    color: #102d50;
+}
 
-        .ms-heading small {
-            color: #e68a21;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
+.ms-heading p {
+    color: #64748b;
+    line-height: 1.7;
+}
 
-        .ms-heading h2 {
-            font-size: 32px;
-            margin: 10px 0;
-            color: #102d50;
-        }
+.ms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
 
-        .ms-heading p {
-            color: #64748b;
-            line-height: 1.7;
-        }
+.ms-card {
+    background: white;
+    padding: 28px;
+    border-radius: 17px;
+    border: 1px solid #e6edf5;
+    box-shadow: 0 8px 25px rgba(16,45,80,0.06);
+    transition: 0.3s;
+}
 
-        .ms-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 22px;
-        }
+.ms-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(16,45,80,0.12);
+}
 
-        .ms-card {
-            background: white;
-            padding: 28px;
-            border-radius: 17px;
-            border: 1px solid #e6edf5;
-            box-shadow: 0 8px 25px rgba(16,45,80,0.06);
-            transition: 0.3s;
-        }
+.ms-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
 
-        .ms-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 14px 30px rgba(16,45,80,0.12);
-        }
+.ms-card h3 {
+    color: #102d50;
+    font-size: 21px;
+}
 
-        .ms-icon {
-            font-size: 35px;
-            margin-bottom: 12px;
-        }
+.ms-card p {
+    color: #64748b;
+    line-height: 1.8;
+}
 
-        .ms-card h3 {
-            color: #102d50;
-            font-size: 21px;
-        }
+/* FOUNDER SECTION */
 
-        .ms-card p {
-            color: #64748b;
-            line-height: 1.8;
-        }
+.ms-founder {
+    background: linear-gradient(120deg, #102d50, #174d7d);
+    color: white;
+    padding: 38px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    box-shadow: 0 12px 30px rgba(16,45,80,0.15);
+}
 
-        .ms-founder {
-            background: linear-gradient(120deg, #102d50, #174d7d);
-            color: white;
-            padding: 38px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            flex-wrap: wrap;
-            box-shadow: 0 12px 30px rgba(16,45,80,0.15);
-        }
+.ms-founder-icon {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #ffad42;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    flex-shrink: 0;
+    box-shadow: 0 0 15px rgba(255,173,66,0.3);
+}
 
-        .ms-founder-icon {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            border: 3px solid #ffad42;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            flex-shrink: 0;
-            box-shadow: 0 0 15px rgba(255,173,66,0.3);
-        }
+.ms-founder h2 {
+    margin: 8px 0;
+    font-size: 28px;
+}
 
-        .ms-founder h2 {
-            margin: 8px 0;
-            font-size: 28px;
-        }
+.ms-founder p {
+    color: #dce8f5;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
 
-        .ms-founder p {
-            color: #dce8f5;
-            line-height: 1.7;
-            margin-bottom: 0;
-        }
+/* TEAM SECTION */
 
-        /* TEAM SECTION */
+.ms-team-card {
+    text-align: center;
+    padding: 32px 25px;
+}
 
-        .ms-team-card {
-            text-align: center;
-            padding: 32px 25px;
-        }
+.ms-team-icon {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 3px solid #ffad42;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    box-shadow: 0 5px 15px rgba(16,45,80,0.15);
+}
 
-        .ms-team-icon {
-            width: 85px;
-            height: 85px;
-            margin: 0 auto 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #102d50, #2475a5);
-            display: grid;
-            place-items: center;
-            font-size: 40px;
-            color: white;
-        }
+.ms-team-card h3 {
+    margin: 10px 0;
+}
 
-        .ms-team-card h3 {
-            margin: 10px 0;
-        }
+.ms-team-role {
+    color: #e68a21 !important;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
 
-        .ms-team-role {
-            color: #e68a21 !important;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
+.ms-team-description {
+    margin-top: 5px;
+}
 
-        .ms-team-description {
-            margin-top: 5px;
-        }
+.ms-footer {
+    background: #0b2039;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    line-height: 1.8;
+}
 
-        .ms-footer {
-            background: #0b2039;
-            color: white;
-            text-align: center;
-            padding: 28px 15px;
-            line-height: 1.8;
-        }
+.ms-footer strong {
+    color: #ffad42;
+}
 
-        .ms-footer strong {
-            color: #ffad42;
-        }
+@media (max-width: 600px) {
+    .ms-header {
+        justify-content: center;
+        text-align: center;
+    }
 
-        @media (max-width: 600px) {
-            .ms-header {
-                justify-content: center;
-                text-align: center;
-            }
+    .ms-logo {
+        font-size: 19px;
+    }
 
-            .ms-logo {
-                font-size: 19px;
-            }
+    .ms-nav a {
+        margin: 0 10px;
+    }
 
-            .ms-nav a {
-                margin: 0 10px;
-            }
+    .ms-hero {
+        padding: 60px 6%;
+    }
 
-            .ms-hero {
-                padding: 60px 6%;
-            }
+    .ms-container {
+        width: 90%;
+        margin: 42px auto;
+    }
 
-            .ms-container {
-                width: 90%;
-                margin: 42px auto;
-            }
-
-            .ms-founder {
-                padding: 27px;
-                text-align: center;
-                justify-content: center;
-            }
-        }
-    </style>
+    .ms-founder {
+        padding: 27px;
+        text-align: center;
+        justify-content: center;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -289,7 +289,8 @@
 <section class="ms-hero">
     <span class="ms-tag">WELCOME TO MAYURSHALA</span>
 
-    <h1>Learning Today.<br><span>Leading Tomorrow.</span></h1>
+    <h1>Learning Today.<br>
+    <span>Leading Tomorrow.</span></h1>
 
     <p>
         Education for Every Student.
@@ -342,7 +343,6 @@
         </div>
 
     </div>
-
 </section>
 
 <section class="ms-container">
@@ -380,7 +380,6 @@
         </div>
 
     </div>
-
 </section>
 
 <!-- FOUNDER SECTION -->
@@ -429,7 +428,11 @@
 
         <div class="ms-card ms-team-card">
 
-            <div class="ms-team-icon">👤</div>
+            <img
+                src="../images/file_00000000b33482088b55a9240efbee76.png"
+                alt="Mahesh Pasi - Mayurshala Team Member"
+                class="ms-team-icon"
+            >
 
             <h3>Mahesh Pasi</h3>
 
@@ -446,8 +449,6 @@
     </div>
 
 </section>
-
-<!-- FOOTER -->
 
 <footer class="ms-footer">
     <strong>MAYURSHALA</strong>
