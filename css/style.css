@@ -751,3 +751,199 @@ nav a:hover::after {
         transition-duration: .01ms !important;
     }
     }
+/* =====================================
+   MAYURSHALA CINEMATIC WELCOME INTRO
+===================================== */
+
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #1746a2, #06132f 75%);
+    opacity: 1;
+}
+
+html.intro-skipped .intro-overlay {
+    display: none;
+}
+
+.intro-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(35, 150, 180, .35), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(217, 173, 85, .25), transparent 45%);
+}
+
+.intro-curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 52%;
+    z-index: 4;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #061b52 0px,
+            #123c91 22px,
+            #1746a2 42px,
+            #09265e 65px
+        );
+    box-shadow: inset 0 0 35px rgba(0,0,0,.5);
+    border-color: #d9ad55;
+    border-style: solid;
+}
+
+.intro-curtain-left {
+    left: 0;
+    border-right-width: 7px;
+    transform-origin: left;
+}
+
+.intro-curtain-right {
+    right: 0;
+    border-left-width: 7px;
+    transform-origin: right;
+}
+
+.intro-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.intro-character {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(420px, 78vw);
+    max-height: 90vh;
+    object-fit: contain;
+    z-index: 6;
+    filter: drop-shadow(0 10px 25px rgba(0,0,0,.4));
+}
+
+.intro-welcome {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+    color: #ffe3a0;
+    background: linear-gradient(135deg, #061b52, #1746a2);
+    border: 2px solid #d9ad55;
+    border-radius: 18px;
+    padding: 16px 28px;
+    box-shadow: 0 0 30px rgba(217,173,85,.4);
+    z-index: 7;
+}
+
+.intro-welcome span {
+    font-size: 25px;
+}
+
+.intro-welcome h1 {
+    font-size: clamp(20px, 4vw, 34px);
+    margin: 5px 0;
+}
+
+.intro-welcome p {
+    font-size: 13px;
+    color: white;
+}
+
+.skip-intro {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    z-index: 10;
+    background: #071735;
+    border: 2px solid #d9ad55;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.skip-intro:hover {
+    background: #1746a2;
+}
+
+.intro-bottom-glow {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 8px;
+    background: #f5c96c;
+    box-shadow: 0 0 25px #f5c96c;
+    z-index: 8;
+}
+
+/* Curtain opening */
+
+.intro-overlay.intro-open .intro-curtain-left {
+    transform: translateX(-105%);
+    transition: transform 2.7s cubic-bezier(.65, 0, .35, 1);
+}
+
+.intro-overlay.intro-open .intro-curtain-right {
+    transform: translateX(105%);
+    transition: transform 2.7s cubic-bezier(.65, 0, .35, 1);
+}
+
+.intro-overlay.intro-open .intro-character {
+    opacity: 0;
+    transform: translate(-50%, 35px) scale(.9);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.intro-overlay.intro-open .intro-welcome {
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+
+.intro-overlay.intro-open {
+    opacity: 0;
+    transition: opacity 1s ease 2.5s;
+    pointer-events: none;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .intro-character {
+        width: min(340px, 90vw);
+    }
+
+    .intro-welcome {
+        bottom: 10%;
+        padding: 12px 18px;
+    }
+
+    .skip-intro {
+        top: 12px;
+        right: 12px;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-overlay,
+    .intro-curtain,
+    .intro-character {
+        transition: none !important;
+    }
+}
