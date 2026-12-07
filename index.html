@@ -32,7 +32,10 @@
 <body>
 
 <header class="header">
-    <div class="logo">🎓 MAYURSHALA</div>
+    <a href="index.html" class="logo">
+        <span class="logo-icon">🦚</span>
+        MAYURSHALA
+    </a>
 
     <button class="menu-btn" onclick="toggleMenu()"
     aria-label="Toggle navigation">☰</button>
@@ -47,24 +50,15 @@
     </nav>
 </header>
 
-<!-- Mayurshala Banner -->
+<!-- Brand Banner -->
 <section class="brand-banner">
     <img src="./images/IMG_20261119_072157.png?v=2"
          alt="Mayurshala Education Banner">
 </section>
 
 <!-- Maintenance Notice -->
-<section id="maintenanceNotice" style="
-    display:none;
-    background:#fff5e6;
-    color:#292929;
-    border:2px solid #c62828;
-    border-radius:10px;
-    padding:18px;
-    margin:20px 7%;
-    text-align:center;
-">
-    <h2 style="color:#c62828;">📢 Maintenance Mode</h2>
+<section id="maintenanceNotice" class="maintenance-notice">
+    <h2>📢 Maintenance Mode</h2>
     <p>
         Mayurshala is currently in maintenance mode.
         Existing study materials are available.
@@ -76,64 +70,99 @@
 <!-- Hero Section -->
 <section class="hero">
 
-    <span class="tag">EDUCATION FOR EVERY STUDENT</span>
+    <div class="hero-content">
 
-    <h1>
-        Welcome to <span>Mayurshala</span>
-    </h1>
+        <span class="tag">🦚 EDUCATION FOR EVERY STUDENT</span>
 
-    <p>
-        Your educational partner for Maharashtra Board SSC
-        and HSC study materials, previous year papers,
-        notes and exam preparation.
-    </p>
+        <h1>
+            Learn Better.<br>
+            <span>Achieve Bigger.</span>
+        </h1>
 
-    <input
-        type="text"
-        id="searchBox"
-        placeholder="Search subjects, papers, notes..."
-        aria-label="Search study material"
-    >
+        <p>
+            Your educational partner for Maharashtra Board SSC
+            and HSC study materials, previous year papers,
+            notes and exam preparation.
+        </p>
 
-    <button onclick="searchSite()">Search</button>
+        <div class="search-area">
+            <input
+                type="text"
+                id="searchBox"
+                placeholder="Search subjects, papers, notes..."
+                aria-label="Search study material"
+            >
+
+            <button class="primary-btn" onclick="searchSite()">
+                Search <span>→</span>
+            </button>
+        </div>
+
+        <div class="hero-caption">
+            <span>✓ Student focused</span>
+            <span>✓ Easy learning access</span>
+            <span>✓ Maharashtra Board resources</span>
+        </div>
+
+    </div>
+
+    <div class="hero-decoration" aria-hidden="true">
+        <div class="peacock-orbit">
+            <span>🦚</span>
+        </div>
+    </div>
 
 </section>
 
-<!-- Main Categories -->
+<!-- Categories -->
 <section class="container">
 
-    <h2>Explore Mayurshala</h2>
-
-    <p>Everything you need for your learning journey.</p>
+    <div class="section-heading">
+        <span class="section-label">EXPLORE & LEARN</span>
+        <h2>Explore Mayurshala</h2>
+        <p>Everything you need for your learning journey.</p>
+    </div>
 
     <div class="cards">
 
         <div class="card">
             <div class="emoji">📚</div>
+            <span class="card-number">01</span>
             <h3>Previous Year Papers</h3>
             <p>HSC and SSC previous year question papers.</p>
-            <a href="pages/pyq.html">Explore →</a>
+            <a class="card-link" href="pages/pyq.html">
+                Explore Papers <span>→</span>
+            </a>
         </div>
 
         <div class="card">
             <div class="emoji">📝</div>
+            <span class="card-number">02</span>
             <h3>Study Notes</h3>
             <p>Chapter-wise notes and important questions.</p>
-            <a href="pages/notes.html">Explore →</a>
+            <a class="card-link" href="pages/notes.html">
+                Explore Notes <span>→</span>
+            </a>
         </div>
 
         <div class="card">
             <div class="emoji">📰</div>
+            <span class="card-number">03</span>
             <h3>Board News</h3>
             <p>Latest Maharashtra Board notifications.</p>
-            <a href="pages/news.html">Explore →</a>
+            <a class="card-link" href="pages/news.html">
+                View News <span>→</span>
+            </a>
         </div>
 
         <div class="card">
             <div class="emoji">🎯</div>
+            <span class="card-number">04</span>
             <h3>Exam Preparation</h3>
             <p>Practice material and exam preparation.</p>
-            <a href="pages/pyq.html">Explore →</a>
+            <a class="card-link" href="pages/pyq.html">
+                Start Preparing <span>→</span>
+            </a>
         </div>
 
     </div>
@@ -141,7 +170,9 @@
 </section>
 
 <!-- About Brand -->
-<section class="announcement">
+<section class="announcement about-announcement">
+
+    <span class="section-label">OUR PURPOSE</span>
 
     <h2>🎓 Education for Every Student</h2>
 
@@ -150,12 +181,16 @@
         easier to discover and access for students.
     </p>
 
-    <a href="pages/about.html">Know About Us →</a>
+    <a class="secondary-btn" href="pages/about.html">
+        Know About Us <span>→</span>
+    </a>
 
 </section>
 
 <!-- Latest Updates -->
-<section class="announcement">
+<section class="announcement updates-announcement">
+
+    <span class="section-label">STAY INFORMED</span>
 
     <h2>📢 Latest Updates</h2>
 
@@ -164,23 +199,34 @@
         and educational updates.
     </p>
 
-    <a href="pages/news.html">View Updates →</a>
+    <a class="secondary-btn" href="pages/news.html">
+        View Updates <span>→</span>
+    </a>
 
 </section>
 
 <!-- Footer -->
 <footer class="site-footer">
 
-    <h2>MAYURSHALA</h2>
+    <div class="footer-brand">
+        <span>🦚</span>
+        <h2>MAYURSHALA</h2>
+    </div>
 
-    <p>Education for Every Student</p>
+    <p class="footer-tagline">Education for Every Student</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/contact.html">Contact</a>
+    </div>
 
     <p>
         Created &amp; Developed by
         <strong>Mayur Pardeshi</strong>
     </p>
 
-    <p>
+    <p class="copyright">
         © 2026 Mayurshala. All Rights Reserved.
     </p>
 
