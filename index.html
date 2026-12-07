@@ -288,7 +288,41 @@
         .style.display = "block";
     }
 </script>
+<script>
+(function () {
+    const intro = document.getElementById("mayurshalaIntro");
+    const skipButton = document.getElementById("skipIntro");
 
+    if (!intro || document.documentElement.classList.contains("intro-skipped")) {
+        return;
+    }
+
+    let finished = false;
+
+    function finishIntro() {
+        if (finished) return;
+        finished = true;
+
+        try {
+            localStorage.setItem("mayurshalaIntroTime", String(Date.now()));
+        } catch (e) {}
+
+        intro.classList.add("intro-open");
+
+        setTimeout(function () {
+            intro.style.display = "none";
+        }, 1200);
+    }
+
+    skipButton.addEventListener("click", finishIntro);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finishIntro();
+    } else {
+        setTimeout(finishIntro, 4200);
+    }
+})();
+</script>
 <script src="js/main.js"></script>
 
 </body>
