@@ -947,3 +947,17 @@ html.intro-skipped .intro-overlay {
         transition: none !important;
     }
 }
+/* FIX: FULL CHARACTER VISIBLE */
+.intro-character {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: auto;
+    height: 85vh;
+    max-width: 90vw;
+    max-height: 650px;
+    object-fit: contain;
+    object-position: center bottom;
+    transform: translateX(-50%);
+    z-index: 5;
+}
