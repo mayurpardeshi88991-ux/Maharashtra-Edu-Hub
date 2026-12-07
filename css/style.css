@@ -1,4 +1,24 @@
 
+
+/* =====================================
+   MAYURSHALA - ROYAL PEACOCK THEME
+===================================== */
+
+:root {
+    --royal: #1746a2;
+    --royal-dark: #102d70;
+    --blue: #2678ce;
+    --teal: #078b8c;
+    --emerald: #087b68;
+    --gold: #d9ad55;
+    --white: #ffffff;
+    --background: #f7faff;
+    --text: #172b4d;
+    --muted: #687991;
+    --border: #e3eaf5;
+    --shadow: 0 12px 35px rgba(23, 70, 162, 0.09);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,166 +26,624 @@
     font-family: Arial, sans-serif;
 }
 
-body {
-    background: #f4f7fc;
-    color: #172b4d;
+html {
+    scroll-behavior: smooth;
 }
 
+body {
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
 .header {
-    background: #102f59;
-    color: white;
-    padding: 20px 7%;
+    background: rgba(255,255,255,0.97);
+    padding: 19px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 18px rgba(20,50,100,0.05);
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: bold;
+    color: var(--royal-dark);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.logo-icon {
+    font-size: 27px;
 }
 
 nav {
     display: flex;
-    gap: 22px;
+    align-items: center;
+    gap: 24px;
 }
 
 nav a {
-    color: white;
+    color: #40536e;
     text-decoration: none;
     font-size: 14px;
+    font-weight: 600;
+    transition: color .25s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--teal);
+    transition: width .25s ease;
 }
 
 nav a:hover {
-    color: #ffd166;
+    color: var(--royal);
+}
+
+nav a:hover::after {
+    width: 100%;
 }
 
 .menu-btn {
     display: none;
-    background: none;
+    background: var(--royal);
     color: white;
     border: none;
-    font-size: 25px;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 22px;
+    cursor: pointer;
 }
 
+/* BANNER */
+
+.brand-banner {
+    width: 92%;
+    max-width: 1200px;
+    margin: 22px auto;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.brand-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* MAINTENANCE */
+
+.maintenance-notice {
+    display: none;
+    background: #fff8eb;
+    color: #59421d;
+    border: 1px solid #e8bd65;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 20px 7%;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.maintenance-notice h2 {
+    color: #a66a00;
+    margin-bottom: 8px;
+}
+
+/* HERO */
+
 .hero {
-    background: linear-gradient(135deg,#102f59,#247ed0);
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(36,190,174,.18), transparent 27%),
+        linear-gradient(120deg, #102d70 0%, #1746a2 55%, #087b85 100%);
     color: white;
-    padding: 85px 7%;
+    padding: 95px 7%;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    width: 100%;
+    margin: auto;
     text-align: center;
 }
 
 .tag {
-    color: #ffd166;
+    display: inline-block;
+    color: #f8d98d;
     letter-spacing: 2px;
     font-size: 12px;
+    font-weight: bold;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.09);
+    padding: 10px 17px;
+    border-radius: 50px;
 }
 
 .hero h1 {
-    font-size: 38px;
-    margin: 20px 0;
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.15;
+    margin: 24px 0 18px;
+    letter-spacing: -1.5px;
 }
 
 .hero h1 span {
-    color: #ffd166;
+    color: #8ce5dc;
 }
 
 .hero p {
     max-width: 650px;
     margin: auto;
-    line-height: 1.7;
+    line-height: 1.8;
+    color: #e0eaff;
+    font-size: 16px;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .11;
+    pointer-events: none;
+}
+
+.peacock-orbit {
+    width: 260px;
+    height: 260px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.peacock-orbit span {
+    font-size: 150px;
+}
+
+/* SEARCH */
+
+.search-area {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 590px;
+    margin: 30px auto 0;
+    padding: 7px;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.17);
 }
 
 .hero input {
-    width: 65%;
-    max-width: 450px;
-    padding: 15px;
+    flex: 1;
+    min-width: 0;
+    padding: 14px 15px;
     border: none;
-    border-radius: 7px;
-    margin-top: 25px;
+    outline: none;
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 14px;
 }
 
-.hero button {
-    padding: 15px 22px;
-    border: none;
-    border-radius: 7px;
-    background: #ffd166;
-    font-weight: bold;
-    cursor: pointer;
+.hero input:focus {
+    box-shadow: inset 0 0 0 2px #a9dcd9;
 }
+
+.hero input::placeholder {
+    color: #8997aa;
+}
+
+/* PROFESSIONAL BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2678ce, #1746a2);
+    color: white;
+    padding: 14px 23px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    box-shadow: 0 5px 14px rgba(23,70,162,.2);
+    transition: transform .2s ease, box-shadow .2s ease,
+                filter .2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(23,70,162,.25);
+    filter: brightness(1.08);
+}
+
+.primary-btn:active,
+.secondary-btn:active {
+    transform: scale(.95);
+    box-shadow: 0 2px 6px rgba(23,70,162,.2);
+}
+
+.primary-btn span,
+.secondary-btn span {
+    transition: transform .2s ease;
+}
+
+.primary-btn:hover span,
+.secondary-btn:hover span {
+    transform: translateX(4px);
+}
+
+.hero-caption {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: #dceeff;
+    font-size: 12px;
+}
+
+/* SECTION HEADINGS */
 
 .container {
-    padding: 55px 7%;
+    padding: 75px 7%;
 }
 
-.container h2 {
-    margin-bottom: 28px;
-    font-size: 27px;
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
 }
+
+.section-label {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+    font-size: 32px;
+    color: var(--royal-dark);
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* CARDS */
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 22px;
 }
 
 .card {
+    position: relative;
     background: white;
-    padding: 28px;
-    border-radius: 13px;
-    box-shadow: 0 5px 20px #102f5910;
-    transition: 0.3s;
+    padding: 30px 25px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(16,45,112,.045);
+    transition: transform .3s ease, box-shadow .3s ease,
+                border-color .3s ease;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--royal), var(--teal), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
 }
 
 .card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+    border-color: #c6d8f5;
+}
+
+.card:hover::before {
+    transform: scaleX(1);
 }
 
 .emoji {
-    font-size: 35px;
-    margin-bottom: 15px;
+    font-size: 38px;
+    margin-bottom: 18px;
+    display: inline-block;
+}
+
+.card-number {
+    float: right;
+    color: #a7b8d2;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 .card h3 {
+    color: var(--royal-dark);
+    font-size: 18px;
     margin-bottom: 12px;
 }
 
 .card p {
-    color: #68758a;
-    line-height: 1.6;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.card-link {
+    color: var(--royal);
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    gap: 8px;
+    transition: color .2s ease;
+}
+
+.card-link span {
+    transition: transform .2s ease;
+}
+
+.card-link:hover {
+    color: var(--teal);
+}
+
+.card-link:hover span {
+    transform: translateX(5px);
+}
+
+/* ANNOUNCEMENTS */
+
+.announcement {
+    margin: 0 7% 30px;
+    padding: 38px;
+    border-radius: 18px;
+    line-height: 1.8;
+}
+
+.announcement h2 {
+    color: var(--royal-dark);
+    margin: 12px 0;
+    font-size: 25px;
+}
+
+.announcement p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.about-announcement {
+    background: linear-gradient(120deg, #e9f3ff, #e6f8f5);
+    border: 1px solid #d5e8f3;
+}
+
+.updates-announcement {
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.secondary-btn {
+    padding: 11px 19px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+.site-footer {
+    background: linear-gradient(125deg, #102d70, #102a4f 65%, #075f64);
+    color: white;
+    text-align: center;
+    padding: 48px 15px 25px;
+    margin-top: 65px;
+    line-height: 2;
+}
+
+.footer-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-brand span {
+    font-size: 30px;
+}
+
+.footer-brand h2 {
+    color: #f4d58b;
+    letter-spacing: 2px;
+}
+
+.footer-tagline {
+    color: #c7e6ed;
     margin-bottom: 18px;
 }
 
-.card a, .announcement a {
-    color: #1673c9;
-    font-weight: bold;
-    text-decoration: none;
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 20px 0;
 }
 
-.announcement {
-    margin: 0 7% 45px;
-    padding: 30px;
-    background: #e3efff;
-    border-radius: 12px;
-    line-height: 2;
-}
-
-footer {
-    background: #102f59;
+.footer-links a {
     color: white;
-    text-align: center;
-    padding: 35px 15px;
-    line-height: 2;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color .2s ease;
 }
 
-@media(max-width:650px) {
+.footer-links a:hover {
+    color: #f4d58b;
+}
+
+.site-footer p {
+    margin: 9px 0;
+    font-size: 14px;
+}
+
+.site-footer strong {
+    color: #f4d58b;
+}
+
+.copyright {
+    color: #c4d2e7;
+    font-size: 12px !important;
+    margin-top: 20px !important;
+}
+
+/* DIWALI POPUP - PRESERVED */
+
+.diwali-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.82);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    padding: 18px;
+}
+
+.diwali-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px 22px;
+    text-align: center;
+    border-radius: 22px;
+    color: #fff;
+    background: linear-gradient(145deg,#6b1600,#b63b00,#421000);
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 30px #ff9d00;
+    animation: diwaliPop .6s ease;
+}
+
+.diwali-card h2 {
+    color: #ffd700;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.diwali-card h3 {
+    color: #ffe7a0;
+    font-size: 17px;
+}
+
+.diwali-card p {
+    line-height: 1.7;
+}
+
+.diya {
+    font-size: 65px;
+    animation: diyaGlow 1.5s infinite alternate;
+}
+
+.diwali-love,
+.diwali-brand {
+    color: #ffd700;
+}
+
+.diwali-love {
+    font-weight: bold;
+}
+
+.diwali-brand {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.diwali-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@keyframes diwaliPop {
+    from { transform: scale(.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes diyaGlow {
+    from { filter: drop-shadow(0 0 4px orange); }
+    to { filter: drop-shadow(0 0 18px gold); }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+    nav {
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero-decoration {
+        right: -80px;
+    }
+}
+
+@media (max-width: 650px) {
     .header {
-        gap: 15px;
+        padding: 15px 6%;
     }
 
     .logo {
-        font-size: 17px;
+        font-size: 18px;
     }
 
     .menu-btn {
@@ -175,145 +653,101 @@ footer {
     nav {
         display: none;
         flex-direction: column;
+        align-items: flex-start;
         width: 100%;
-        padding-top: 15px;
+        padding: 18px 5px 5px;
+        gap: 20px;
     }
-    
-/* DIWALI GREETING POPUP */
-.diwali-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.82);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 99999;
-  padding: 18px;
-}
-
-.diwali-card {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  padding: 35px 22px;
-  text-align: center;
-  border-radius: 22px;
-  color: #fff;
-  background: linear-gradient(145deg, #6b1600, #b63b00, #421000);
-  border: 2px solid #ffd700;
-  box-shadow: 0 0 30px #ff9d00;
-  animation: diwaliPop 0.6s ease;
-}
-
-.diwali-card h2 {
-  color: #ffd700;
-  font-size: 32px;
-  margin: 12px 0;
-}
-
-.diwali-card h3 {
-  color: #ffe7a0;
-  font-size: 17px;
-}
-
-.diwali-card p {
-  line-height: 1.7;
-}
-
-.diya {
-  font-size: 65px;
-  animation: diyaGlow 1.5s infinite alternate;
-}
-
-.diwali-love {
-  color: #ffd700;
-  font-weight: bold;
-}
-
-.diwali-brand {
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #ffd700;
-}
-
-.diwali-close {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  border: none;
-  background: transparent;
-  color: white;
-  font-size: 30px;
-  cursor: pointer;
-}
-
-@keyframes diwaliPop {
-  from { transform: scale(0.7); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-@keyframes diyaGlow {
-  from { filter: drop-shadow(0 0 4px orange); }
-  to { filter: drop-shadow(0 0 18px gold); }
-}
-    
 
     nav.active {
         display: flex;
     }
 
+    nav a {
+        font-size: 15px;
+    }
+
+    .brand-banner {
+        width: 94%;
+        margin: 14px auto;
+        border-radius: 12px;
+    }
+
     .hero {
-        padding: 60px 6%;
+        padding: 65px 6%;
+        min-height: 400px;
     }
 
     .hero h1 {
-        font-size: 29px;
+        font-size: 37px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .search-area {
+        flex-direction: column;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
     }
 
     .hero input {
         width: 100%;
-        margin-bottom: 12px;
+        min-height: 49px;
+        background: white;
+        margin-bottom: 5px;
     }
 
-    .hero button {
+    .primary-btn {
         width: 100%;
+        min-height: 48px;
+    }
+
+    .hero-caption {
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .container {
+        padding: 55px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .announcement {
+        margin: 0 6% 22px;
+        padding: 25px 20px;
+    }
+
+    .announcement h2 {
+        font-size: 21px;
+    }
+
+    .site-footer {
+        margin-top: 45px;
     }
 }
-.site-footer {
-    background: #101827;
-    color: #ffffff;
-    text-align: center;
-    padding: 30px 15px;
-    margin-top: 40px;
-}
 
-.site-footer h2 {
-    color: #ffb347;
-    margin-bottom: 12px;
-}
+/* REDUCED MOTION ACCESSIBILITY */
 
-.site-footer p {
-    margin: 10px 0;
-    font-size: 14px;
-}
-
-.site-footer strong {
-    color: #ffb347;
-}
-
-/* Mayurshala Website Banner */
-.brand-banner {
-    width: 92%;
-    max-width: 1200px;
-    margin: 18px auto;
-    overflow: hidden;
-    border-radius: 16px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
-}
-
-.brand-banner img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: contain;
-}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+    }
