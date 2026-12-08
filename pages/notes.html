@@ -68,6 +68,96 @@
             color: #a33;
             margin-top: 20px;
         }
+        
+/* ===== MAYURSHALA ANIMATED BACKGROUND ===== */
+
+body {
+    background: linear-gradient(
+        -45deg,
+        #eaf1ff,
+        #e5f5f3,
+        #f5f0ff,
+        #eaf1ff
+    );
+    background-size: 400% 400%;
+    animation: royalBackground 18s ease infinite;
+}
+
+@keyframes royalBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Floating light particles */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background: #168eaa;
+    top: 15%;
+    left: -100px;
+    animation: floatingLight 12s ease-in-out infinite alternate;
+}
+
+body::after {
+    background: #d5a83c;
+    bottom: 5%;
+    right: -100px;
+    animation: floatingLight 15s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatingLight {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(100px, -80px);
+    }
+}
+
+/* Keep content above background */
+
+.notes-hero,
+.container,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.note-card {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+        
     </style>
 </head>
 
