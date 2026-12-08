@@ -10,7 +10,9 @@
 <meta name="author" content="Mayur Pardeshi">
 
 <link rel="stylesheet" href="../css/style.css">
+
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 * {
     box-sizing: border-box;
@@ -20,11 +22,13 @@ body {
     margin: 0;
     background: #f4f7fc;
     color: #172b4d;
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
+/* HEADER */
+
 .ms-header {
-    background: #102d50;
+    background: #061b38;
     color: white;
     padding: 20px 6%;
     display: flex;
@@ -32,27 +36,34 @@ body {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 15px;
+    border-bottom: 1px solid rgba(100,220,255,.3);
 }
 
 .ms-logo {
+    font-family: 'Cinzel', serif;
     font-size: 23px;
-    font-weight: 900;
-    letter-spacing: 1px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .ms-nav a {
     color: white;
     text-decoration: none;
     margin-left: 20px;
-    font-weight: bold;
+    font-weight: 600;
+    transition: .3s;
 }
 
 .ms-nav a:hover {
-    color: #ffad42;
+    color: #69dcff;
 }
 
+/* HERO */
+
 .ms-hero {
-    background: linear-gradient(130deg, #102d50, #174d7d);
+    background:
+        radial-gradient(circle at 80% 20%, #126b91, transparent 35%),
+        linear-gradient(130deg, #06152e, #103d69, #071b39);
     color: white;
     padding: 75px 7%;
     text-align: center;
@@ -61,42 +72,43 @@ body {
 }
 
 .ms-hero::after {
-    content: "";
+    content: "✦";
     position: absolute;
-    width: 220px;
-    height: 220px;
-    border: 35px solid rgba(255,255,255,0.06);
-    border-radius: 50%;
-    right: -65px;
-    top: -65px;
+    font-size: 220px;
+    color: rgba(104,220,255,.08);
+    right: -35px;
+    top: -60px;
 }
 
 .ms-tag {
     display: inline-block;
-    color: #ffd08a;
-    border: 1px solid rgba(255,208,138,0.5);
+    color: #8beaff;
+    border: 1px solid rgba(139,234,255,.5);
     border-radius: 30px;
     padding: 9px 18px;
     font-size: 13px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 .ms-hero h1 {
+    font-family: 'Cinzel', serif;
     font-size: clamp(35px, 7vw, 58px);
     margin: 22px 0 12px;
 }
 
 .ms-hero h1 span {
-    color: #ffad42;
+    color: #ffd68a;
 }
 
 .ms-hero p {
     max-width: 650px;
     margin: auto;
-    color: #e0eaf5;
-    font-size: 17px;
+    color: #d8edff;
+    font-size: 16px;
     line-height: 1.8;
 }
+
+/* GENERAL CONTENT */
 
 .ms-container {
     width: 88%;
@@ -110,12 +122,13 @@ body {
 }
 
 .ms-heading small {
-    color: #e68a21;
+    color: #0789ad;
     font-weight: bold;
     letter-spacing: 2px;
 }
 
 .ms-heading h2 {
+    font-family: 'Cinzel', serif;
     font-size: 32px;
     margin: 10px 0;
     color: #102d50;
@@ -138,7 +151,7 @@ body {
     border-radius: 17px;
     border: 1px solid #e6edf5;
     box-shadow: 0 8px 25px rgba(16,45,80,0.06);
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .ms-card:hover {
@@ -161,89 +174,312 @@ body {
     line-height: 1.8;
 }
 
-/* FOUNDER SECTION */
+/* ROYAL PEACOCK SHOWCASE */
 
-.ms-founder {
-    background: linear-gradient(120deg, #102d50, #174d7d);
+.royal-team-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 85px 18px;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(0,163,210,.38), transparent 38%),
+        radial-gradient(ellipse at 85% 80%, rgba(0,105,135,.45), transparent 40%),
+        linear-gradient(135deg, #02091f, #082d56 48%, #03152d);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* LIGHT RAYS */
+
+.royal-team-section::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: -2;
+    background: conic-gradient(
+        from 20deg,
+        transparent,
+        rgba(64,198,255,.08),
+        transparent,
+        rgba(255,214,138,.06),
+        transparent
+    );
+    animation: royalLight 30s linear infinite;
+}
+
+@keyframes royalLight {
+    to { transform: rotate(360deg); }
+}
+
+/* MOVING PEACOCK FEATHERS */
+
+.peacock-feather {
+    position: absolute;
+    width: 180px;
+    height: 390px;
+    opacity: .22;
+    pointer-events: none;
+    z-index: -1;
+    filter: drop-shadow(0 0 15px rgba(50,205,255,.5));
+    animation: featherDrift 13s ease-in-out infinite alternate;
+}
+
+.feather-one {
+    top: -65px;
+    left: -45px;
+    transform: rotate(-30deg);
+}
+
+.feather-two {
+    right: -55px;
+    top: 100px;
+    width: 210px;
+    animation-delay: -5s;
+}
+
+.feather-three {
+    bottom: -130px;
+    left: 28%;
+    width: 150px;
+    animation-delay: -8s;
+}
+
+@keyframes featherDrift {
+    0% {
+        translate: 0 0;
+        rotate: -8deg;
+    }
+    50% {
+        translate: 18px 35px;
+    }
+    100% {
+        translate: -8px 65px;
+        rotate: 9deg;
+    }
+}
+
+/* HEADING */
+
+.royal-team-heading {
+    text-align: center;
     color: white;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 2;
+}
+
+.royal-team-heading small {
+    color: #71e5ff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.royal-team-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 7vw, 58px);
+    color: #ffe3a0;
+    margin: 15px 0;
+    text-shadow:
+        0 0 12px rgba(55,190,255,.7),
+        0 0 35px rgba(55,190,255,.35);
+}
+
+.royal-team-heading p {
+    color: #c8eaff;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* PROFILE CARDS */
+
+.royal-profile-card {
+    position: relative;
+    max-width: 920px;
+    margin: 35px auto;
     padding: 38px;
-    border-radius: 20px;
     display: flex;
     align-items: center;
-    gap: 28px;
-    flex-wrap: wrap;
-    box-shadow: 0 12px 30px rgba(16,45,80,0.15);
+    gap: 38px;
+    border-radius: 30px;
+    border: 1px solid rgba(105,220,255,.55);
+
+    background:
+        linear-gradient(120deg,
+        rgba(14,65,107,.88),
+        rgba(3,17,43,.94));
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.45),
+        inset 0 1px 1px rgba(255,255,255,.16),
+        inset 0 -15px 30px rgba(0,0,0,.18),
+        0 0 28px rgba(0,180,255,.12);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition: transform .5s ease, box-shadow .5s ease;
+    z-index: 2;
 }
 
-.ms-founder-icon {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    border: 3px solid #ffad42;
-    object-fit: cover;
-    object-position: center;
-    display: block;
+.royal-profile-card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(255,220,151,.18);
+    border-radius: 23px;
+    pointer-events: none;
+}
+
+.royal-profile-card:hover {
+    transform: perspective(1000px) rotateX(2deg) translateY(-9px);
+    box-shadow:
+        0 32px 70px rgba(0,0,0,.55),
+        0 0 35px rgba(0,190,255,.3);
+}
+
+/* PROFILE PHOTO */
+
+.royal-profile-photo {
+    width: 185px;
+    height: 185px;
     flex-shrink: 0;
-    box-shadow: 0 0 15px rgba(255,173,66,0.3);
-}
-
-.ms-founder h2 {
-    margin: 8px 0;
-    font-size: 28px;
-}
-
-.ms-founder p {
-    color: #dce8f5;
-    line-height: 1.7;
-    margin-bottom: 0;
-}
-
-/* TEAM SECTION */
-
-.ms-team-card {
-    text-align: center;
-    padding: 32px 25px;
-}
-
-.ms-team-icon {
-    width: 110px;
-    height: 110px;
-    margin: 0 auto 18px;
+    padding: 7px;
     border-radius: 50%;
-    border: 3px solid #ffad42;
+
+    background: conic-gradient(
+        #fff1b9,
+        #d89b32,
+        #51e3ff,
+        #0c6594,
+        #fff1b9
+    );
+
+    box-shadow:
+        0 0 20px rgba(255,195,75,.55),
+        0 0 45px rgba(49,203,255,.28),
+        inset 0 0 12px rgba(255,255,255,.6);
+
+    animation: photoGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes photoGlow {
+    from {
+        box-shadow: 0 0 18px rgba(255,195,75,.4);
+    }
+    to {
+        box-shadow:
+            0 0 32px rgba(255,195,75,.8),
+            0 0 50px rgba(49,203,255,.35);
+    }
+}
+
+.royal-profile-photo img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center;
+    border-radius: 50%;
+    border: 4px solid #082a4d;
     display: block;
-    box-shadow: 0 5px 15px rgba(16,45,80,0.15);
 }
 
-.ms-team-card h3 {
-    margin: 10px 0;
+/* MAHESH PROFILE ICON */
+
+.royal-placeholder {
+    display: grid;
+    place-items: center;
+    color: #fff0b4;
+    font-size: 65px;
+    background: radial-gradient(circle, #126c98, #061b3c);
 }
 
-.ms-team-role {
-    color: #e68a21 !important;
-    font-weight: bold;
-    margin-bottom: 5px;
+/* PROFILE TEXT */
+
+.royal-profile-info {
+    color: white;
+    position: relative;
+    z-index: 2;
 }
 
-.ms-team-description {
-    margin-top: 5px;
+.royal-profile-role {
+    display: inline-block;
+    padding: 9px 17px;
+    border-radius: 30px;
+    background: linear-gradient(110deg, #fff0bb, #d9a13d);
+    color: #142b4a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 18px rgba(255,190,65,.2);
 }
+
+.royal-profile-info h3 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 5vw, 37px);
+    color: #ffe5a6;
+    margin: 17px 0 10px;
+    text-shadow: 0 0 18px rgba(255,210,125,.2);
+}
+
+.royal-profile-info p {
+    color: #d2eaff;
+    line-height: 1.9;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.royal-feather-divider {
+    color: #75e5ff;
+    font-size: 22px;
+    letter-spacing: 8px;
+    margin: 12px 0;
+    text-shadow: 0 0 15px #20bfff;
+}
+
+/* SHOWCASE FOOTER */
+
+.royal-brand-footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 65px;
+}
+
+.royal-brand-footer h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 29px;
+    color: #ffe4a2;
+    letter-spacing: 4px;
+    text-shadow: 0 0 22px rgba(50,190,255,.5);
+}
+
+.royal-brand-footer p {
+    color: #a9dfff;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* MAIN FOOTER */
 
 .ms-footer {
-    background: #0b2039;
+    background: #06172f;
     color: white;
     text-align: center;
     padding: 28px 15px;
     line-height: 1.8;
+    border-top: 1px solid rgba(92,213,255,.25);
 }
 
 .ms-footer strong {
-    color: #ffad42;
+    color: #ffda91;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
 }
 
+/* MOBILE */
+
 @media (max-width: 600px) {
+
     .ms-header {
         justify-content: center;
         text-align: center;
@@ -255,6 +491,7 @@ body {
 
     .ms-nav a {
         margin: 0 10px;
+        font-size: 13px;
     }
 
     .ms-hero {
@@ -266,175 +503,66 @@ body {
         margin: 42px auto;
     }
 
-    .ms-founder {
-        padding: 27px;
-        text-align: center;
-        justify-content: center;
-    }
-}
-    
-/* ===== MAYURSHALA ROYAL PEACOCK THEME ===== */
-
-.royal-team-section {
-    position: relative;
-    overflow: hidden;
-    padding: 65px 18px;
-    background:
-        radial-gradient(ellipse at 10% 20%, #075b91 0%, transparent 40%),
-        radial-gradient(ellipse at 90% 75%, #087c91 0%, transparent 38%),
-        linear-gradient(135deg, #020b27, #082d59, #03152f);
-    font-family: 'Poppins', sans-serif;
-    isolation: isolate;
-}
-
-.royal-team-section::before,
-.royal-team-section::after {
-    content: "🪶";
-    position: absolute;
-    font-size: 190px;
-    opacity: 0.13;
-    filter: hue-rotate(160deg);
-    pointer-events: none;
-    z-index: -1;
-    animation: featherFloat 12s ease-in-out infinite alternate;
-}
-
-.royal-team-section::before {
-    top: 30px;
-    left: -55px;
-    transform: rotate(-35deg);
-}
-
-.royal-team-section::after {
-    right: -55px;
-    bottom: 20px;
-    animation-delay: -6s;
-    transform: rotate(35deg);
-}
-
-@keyframes featherFloat {
-    from { translate: 0 0; rotate: -8deg; }
-    to { translate: 20px 35px; rotate: 12deg; }
-}
-
-.royal-team-heading {
-    text-align: center;
-    color: #fff;
-    margin-bottom: 45px;
-    position: relative;
-}
-
-.royal-team-heading small {
-    color: #65dcff;
-    letter-spacing: 5px;
-    font-weight: 600;
-}
-
-.royal-team-heading h2 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(34px, 7vw, 55px);
-    color: #f7d98b;
-    margin: 12px 0;
-    text-shadow: 0 0 25px #168bdc;
-}
-
-.royal-team-heading p {
-    color: #c4e4ff;
-}
-
-.royal-profile-card {
-    max-width: 900px;
-    margin: 28px auto;
-    padding: 35px 25px;
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    border: 1px solid rgba(91, 204, 255, .7);
-    border-radius: 28px;
-    background: linear-gradient(125deg,
-        rgba(8, 43, 83, .94),
-        rgba(3, 15, 43, .96));
-    box-shadow:
-        0 20px 55px rgba(0, 0, 0, .5),
-        inset 0 0 25px rgba(40, 174, 255, .15),
-        0 0 20px rgba(0, 174, 255, .2);
-    transition: transform .4s ease, box-shadow .4s ease;
-}
-
-.royal-profile-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 25px 65px rgba(0, 140, 255, .3);
-}
-
-.royal-profile-photo {
-    width: 175px;
-    height: 175px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    padding: 6px;
-    background: linear-gradient(135deg, #fff2ad, #d99b26, #4adfff);
-    box-shadow: 0 0 28px rgba(255, 190, 70, .65);
-}
-
-.royal-profile-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #09284e;
-}
-
-.royal-profile-info {
-    color: white;
-}
-
-.royal-profile-role {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 30px;
-    background: linear-gradient(90deg, #ffe7a0, #d99b26);
-    color: #142b4a;
-    font-weight: 700;
-    font-size: 13px;
-}
-
-.royal-profile-info h3 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(23px, 5vw, 35px);
-    color: #ffe4a0;
-    margin: 15px 0;
-}
-
-.royal-profile-info p {
-    color: #c9e4ff;
-    line-height: 1.8;
-}
-
-.royal-feather-divider {
-    text-align: center;
-    color: #61dfff;
-    font-size: 28px;
-    margin: 15px;
-}
-
-@media(max-width: 600px) {
     .royal-team-section {
-        padding: 45px 13px;
+        padding: 60px 13px;
+    }
+
+    .royal-team-heading {
+        margin-bottom: 35px;
+    }
+
+    .royal-team-heading small {
+        letter-spacing: 2px;
+        font-size: 10px;
     }
 
     .royal-profile-card {
         flex-direction: column;
         text-align: center;
-        padding: 30px 18px;
-        gap: 20px;
+        padding: 32px 19px;
+        gap: 22px;
+        border-radius: 24px;
     }
 
     .royal-profile-photo {
-        width: 145px;
-        height: 145px;
+        width: 155px;
+        height: 155px;
+    }
+
+    .royal-profile-info h3 {
+        font-size: 25px;
+    }
+
+    .royal-profile-info p {
+        font-size: 13px;
+    }
+
+    .peacock-feather {
+        opacity: .15;
+    }
+
+    .feather-two {
+        width: 140px;
+    }
+
+    .feather-three {
+        left: 10%;
     }
 }
-    
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .peacock-feather,
+    .royal-team-section::before,
+    .royal-profile-photo {
+        animation: none !important;
+    }
+
+    .royal-profile-card {
+        transition: none;
+    }
+}
 </style>
 </head>
 
@@ -449,11 +577,15 @@ body {
     </nav>
 </header>
 
+<!-- HERO -->
+
 <section class="ms-hero">
     <span class="ms-tag">WELCOME TO MAYURSHALA</span>
 
-    <h1>Learning Today.<br>
-    <span>Leading Tomorrow.</span></h1>
+    <h1>
+        Learning Today.<br>
+        <span>Leading Tomorrow.</span>
+    </h1>
 
     <p>
         Education for Every Student.
@@ -461,6 +593,8 @@ body {
         Maharashtra Board SSC and HSC students.
     </p>
 </section>
+
+<!-- ABOUT MAYURSHALA -->
 
 <section class="ms-container">
 
@@ -508,6 +642,8 @@ body {
     </div>
 </section>
 
+<!-- EXPLORE MAYURSHALA -->
+
 <section class="ms-container">
 
     <div class="ms-heading">
@@ -545,73 +681,148 @@ body {
     </div>
 </section>
 
-<!-- FOUNDER SECTION -->
+<!-- ROYAL PEACOCK FOUNDER AND TEAM -->
 
-<section class="ms-container">
+<section class="royal-team-section">
 
-    <div class="ms-founder">
+    <!-- Decorative animated peacock feathers -->
 
-        <img
-            src="../images/file_00000000b77c8211bfab203d7864ef10.png"
-            alt="Mayur Pardeshi - Founder of Mayurshala"
-            class="ms-founder-icon"
-        >
+    <svg class="peacock-feather feather-one"
+         viewBox="0 0 180 390" aria-hidden="true">
+        <defs>
+            <linearGradient id="featherGradient1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9cf4ff"/>
+                <stop offset="50%" stop-color="#14b8d4"/>
+                <stop offset="100%" stop-color="#07518b"/>
+            </linearGradient>
+        </defs>
+        <path d="M90 385 Q75 230 88 75"
+              fill="none" stroke="#8cecff" stroke-width="3"/>
+        <path d="M88 75 C15 38 8 125 90 155 C172 125 165 38 88 75Z"
+              fill="url(#featherGradient1)" stroke="#a8f4ff" stroke-width="2"/>
+        <ellipse cx="90" cy="100" rx="24" ry="36" fill="#064b82"/>
+        <ellipse cx="90" cy="100" rx="15" ry="25" fill="#05a9b7"/>
+        <ellipse cx="90" cy="100" rx="7" ry="14" fill="#f2d58c"/>
+        <path d="M90 145 L90 365" stroke="#a8f4ff" stroke-width="2"/>
+        <path d="M90 180 Q42 145 28 120 M90 220 Q40 190 25 165 M90 260 Q42 235 30 210 M90 300 Q55 275 43 255"
+              fill="none" stroke="#70dff4" stroke-width="2"/>
+        <path d="M90 180 Q138 145 152 120 M90 220 Q140 190 155 165 M90 260 Q138 235 150 210 M90 300 Q125 275 137 255"
+              fill="none" stroke="#70dff4" stroke-width="2"/>
+    </svg>
 
-        <div>
-            <span style="color:#ffbd68; font-weight:bold;">
-                FOUNDER & CREATOR
+    <svg class="peacock-feather feather-two"
+         viewBox="0 0 180 390" aria-hidden="true">
+        <defs>
+            <linearGradient id="featherGradient2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a7f5ff"/>
+                <stop offset="55%" stop-color="#19b7ce"/>
+                <stop offset="100%" stop-color="#07518b"/>
+            </linearGradient>
+        </defs>
+        <path d="M90 385 Q105 230 92 75"
+              fill="none" stroke="#8cecff" stroke-width="3"/>
+        <path d="M92 75 C19 38 12 125 94 155 C176 125 169 38 92 75Z"
+              fill="url(#featherGradient2)" stroke="#a8f4ff" stroke-width="2"/>
+        <ellipse cx="94" cy="100" rx="24" ry="36" fill="#064b82"/>
+        <ellipse cx="94" cy="100" rx="15" ry="25" fill="#05a9b7"/>
+        <ellipse cx="94" cy="100" rx="7" ry="14" fill="#f2d58c"/>
+        <path d="M94 145 L94 365" stroke="#a8f4ff" stroke-width="2"/>
+        <path d="M94 180 Q46 145 32 120 M94 220 Q44 190 29 165 M94 260 Q46 235 34 210 M94 300 Q59 275 47 255"
+              fill="none" stroke="#70dff4" stroke-width="2"/>
+        <path d="M94 180 Q142 145 156 120 M94 220 Q144 190 159 165 M94 260 Q142 235 154 210 M94 300 Q129 275 141 255"
+              fill="none" stroke="#70dff4" stroke-width="2"/>
+    </svg>
+
+    <svg class="peacock-feather feather-three"
+         viewBox="0 0 180 390" aria-hidden="true">
+        <path d="M90 385 Q75 230 88 75"
+              fill="none" stroke="#8cecff" stroke-width="3"/>
+        <path d="M88 75 C15 38 8 125 90 155 C172 125 165 38 88 75Z"
+              fill="#0c91b2" stroke="#a8f4ff" stroke-width="2"/>
+        <ellipse cx="90" cy="100" rx="24" ry="36" fill="#064b82"/>
+        <ellipse cx="90" cy="100" rx="15" ry="25" fill="#05a9b7"/>
+        <ellipse cx="90" cy="100" rx="7" ry="14" fill="#f2d58c"/>
+        <path d="M90 145 L90 365" stroke="#a8f4ff" stroke-width="2"/>
+    </svg>
+
+    <div class="royal-team-heading">
+        <small>✦ THE PEOPLE BEHIND MAYURSHALA ✦</small>
+        <h2>Our Team</h2>
+        <p>Together for a Brighter Future</p>
+    </div>
+
+    <!-- FOUNDER -->
+
+    <div class="royal-profile-card">
+
+        <div class="royal-profile-photo">
+            <img
+                src="../images/file_00000000b77c8211bfab203d7864ef10.png"
+                alt="Mayur Pardeshi - Founder of Mayurshala"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="royal-profile-info">
+
+            <span class="royal-profile-role">
+                👑 FOUNDER & CREATOR
             </span>
 
-            <h2>Mayur Pardeshi</h2>
+            <h3>Mayur Pardeshi</h3>
+
+            <div class="royal-feather-divider">
+                ✦ 🪶 ✦
+            </div>
 
             <p>
                 Mayurshala was created by Mayur Pardeshi
                 with the aim of making educational resources
                 more accessible to students.
             </p>
+
         </div>
 
     </div>
 
-</section>
+    <!-- TEAM MEMBER -->
 
-<!-- OUR TEAM SECTION -->
+    <div class="royal-profile-card">
 
-<section class="ms-container">
-
-    <div class="ms-heading">
-        <small>MEET OUR TEAM</small>
-        <h2>Our Team</h2>
-        <p>
-            The people behind the Mayurshala journey.
-        </p>
-    </div>
-
-    <div class="ms-grid">
-
-        <div class="ms-card ms-team-card">
-
+        <div class="royal-profile-photo royal-placeholder">
             <img
                 src="../images/file_00000000b33482088b55a9240efbee76.png"
                 alt="Mahesh Pasi - Mayurshala Team Member"
-                class="ms-team-icon"
+                loading="lazy"
             >
+        </div>
+
+        <div class="royal-profile-info">
+
+            <span class="royal-profile-role">
+                🤝 TEAM MEMBER
+            </span>
 
             <h3>Mahesh Pasi</h3>
 
-            <p class="ms-team-role">
-                Team Member
-            </p>
+            <div class="royal-feather-divider">
+                ✦ 🪶 ✦
+            </div>
 
-            <p class="ms-team-description">
-                Educational Support
-            </p>
+            <p>Educational Support</p>
 
         </div>
 
     </div>
 
+    <div class="royal-brand-footer">
+        <h2>MAYURSHALA</h2>
+        <p>EDUCATION FOR EVERY STUDENT</p>
+    </div>
+
 </section>
+
+<!-- FOOTER -->
 
 <footer class="ms-footer">
     <strong>MAYURSHALA</strong>
@@ -621,4 +832,5 @@ body {
 </footer>
 
 </body>
-</html>
+    </html>
+    
