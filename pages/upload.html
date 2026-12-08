@@ -1,148 +1,382 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upload Resources | Maharashtra Edu Hub</title>
-  <link rel="stylesheet" href="../css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #eef3ff;
-    }
+<title>Upload Resources | Mayurshala</title>
+<link rel="stylesheet" href="../css/style.css">
 
-    .upload-container {
-      max-width: 550px;
-      margin: 35px auto;
-      padding: 22px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .upload-box {
-      background: white;
-      padding: 25px;
-      border-radius: 14px;
-      box-shadow: 0 4px 15px #0001;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #17345b;
+}
 
-    h2 {
-      color: #174ea6;
-      text-align: center;
-    }
+.upload-container {
+  max-width: 720px;
+  margin: 25px auto;
+  padding: 18px;
+}
 
-    label {
-      display: block;
-      margin-top: 16px;
-      font-weight: bold;
-    }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
 
-    input, select, textarea {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      margin-top: 7px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 15px;
-    }
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #123b70;
+}
 
-    button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 20px;
-      border: none;
-      border-radius: 7px;
-      background: #174ea6;
-      color: white;
-      font-size: 16px;
-    }
+.brand span {
+  color: #c99b36;
+}
 
-    .back {
-      display: block;
-      text-align: center;
-      margin-top: 20px;
-      color: #174ea6;
-      text-decoration: none;
-    }
+.topbar a,
+.back {
+  color: #174a7e;
+  text-decoration: none;
+  font-weight: bold;
+}
 
-    #message {
-      text-align: center;
-      color: #174ea6;
-    }
-  </style>
+.upload-box {
+  background: white;
+  padding: 28px;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px #0000000c;
+  border: 1px solid #e6edf7;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.heading h1 {
+  color: #123b70;
+  font-size: 26px;
+}
+
+.heading p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.demo {
+  display: inline-block;
+  background: #fff2d2;
+  color: #76520a;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  margin-bottom: 7px;
+  font-weight: bold;
+  color: #24476f;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d6dfeb;
+  border-radius: 9px;
+  font-size: 15px;
+  background: #fff;
+  color: #243b53;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #087e83;
+  box-shadow: 0 0 0 3px #087e8315;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.file-info {
+  background: #f0f7fb;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 9px;
+  color: #52677e;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #123b70, #087e83);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  opacity: .92;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 23px;
+}
+
+#message {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  text-align: center;
+  color: #718096;
+  font-size: 13px;
+  padding: 20px;
+}
+
+@media(max-width:500px) {
+  .upload-box {
+    padding: 20px;
+  }
+
+  .heading h1 {
+    font-size: 22px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="upload-container">
-    <div class="upload-box">
+<main class="upload-container">
 
-      <h2>📤 Upload Resources</h2>
+  <header class="topbar">
+    <div class="brand">Mayur<span>shala</span></div>
+    <a href="admin.html">← Dashboard</a>
+  </header>
 
-      <form id="uploadForm">
+  <section class="upload-box">
 
-        <label>Choose Category</label>
-        <select id="category" required>
-          <option value="">Select Category</option>
-          <option value="PYQ">Previous Year Paper</option>
-          <option value="Notes">Study Notes</option>
-          <option value="News">Board News</option>
-        </select>
+    <div class="heading">
+      <h1>📤 Upload Resources</h1>
+      <p>Add educational materials for Maharashtra Board students.</p>
+      <span class="demo">DEMO MODE — BACKEND NOT CONNECTED</span>
+    </div>
 
-        <label>Title</label>
-        <input type="text" id="title"
-          placeholder="Enter resource title" required>
+    <form id="uploadForm">
 
-        <label>Class</label>
-        <select id="studentClass">
-          <option value="SSC 10th">SSC 10th</option>
-          <option value="HSC 12th">HSC 12th</option>
-        </select>
+      <label for="category">Choose Category *</label>
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="PYQ">Previous Year Papers</option>
+        <option value="Notes">Study Notes</option>
+        <option value="MCQ">MCQ Questions</option>
+        <option value="News">Board News</option>
+        <option value="Images">Website Images</option>
+      </select>
 
-        <label>Stream</label>
+      <label for="title">Resource Title *</label>
+      <input type="text" id="title"
+        placeholder="Enter resource title" required>
+
+      <label for="studentClass">Class</label>
+      <select id="studentClass">
+        <option value="SSC 10th">SSC 10th</option>
+        <option value="HSC 12th">HSC 12th</option>
+      </select>
+
+      <div id="streamSection">
+        <label for="stream">Stream</label>
         <select id="stream">
           <option value="Science">Science</option>
           <option value="Commerce">Commerce</option>
           <option value="Arts">Arts</option>
         </select>
+      </div>
 
-        <label>Subject</label>
-        <input type="text" id="subject"
-          placeholder="Enter subject">
+      <label for="subject">Subject</label>
+      <input type="text" id="subject"
+        placeholder="Enter subject name">
 
-        <label>Select PDF</label>
+      <div id="pdfSection">
+        <label for="pdfFile">Select PDF File</label>
         <input type="file" id="pdfFile"
           accept=".pdf,application/pdf">
+        <div class="file-info" id="pdfInfo">
+          PDF file selection
+        </div>
+      </div>
 
-        <label>News / Description</label>
-        <textarea id="description"
-          rows="4" placeholder="Enter details"></textarea>
+      <div id="mcqSection" class="hidden">
+        <label for="mcqQuestion">MCQ Question</label>
+        <textarea id="mcqQuestion" rows="3"
+          placeholder="Enter your question"></textarea>
 
-        <button type="submit">Submit Resource</button>
+        <label for="optionA">Option A</label>
+        <input type="text" id="optionA" placeholder="Option A">
 
-      </form>
+        <label for="optionB">Option B</label>
+        <input type="text" id="optionB" placeholder="Option B">
 
-      <p id="message"></p>
+        <label for="optionC">Option C</label>
+        <input type="text" id="optionC" placeholder="Option C">
 
-      <a class="back" href="admin.html">
-        ← Back to Dashboard
-      </a>
+        <label for="optionD">Option D</label>
+        <input type="text" id="optionD" placeholder="Option D">
 
-    </div>
-  </div>
+        <label for="correctAnswer">Correct Answer</label>
+        <select id="correctAnswer">
+          <option value="">Select Answer</option>
+          <option value="A">Option A</option>
+          <option value="B">Option B</option>
+          <option value="C">Option C</option>
+          <option value="D">Option D</option>
+        </select>
+      </div>
 
-  <script>
-    document.getElementById("uploadForm")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
+      <div id="imageSection" class="hidden">
+        <label for="imageFile">Select Image</label>
+        <input type="file" id="imageFile"
+          accept="image/*">
+        <div class="file-info" id="imageInfo">
+          Image file selection
+        </div>
+      </div>
 
-        document.getElementById("message").textContent =
-          "Upload form ready! Cloud storage will be connected next.";
+      <label for="description">Description / News Details</label>
+      <textarea id="description" rows="4"
+        placeholder="Enter resource details or news"></textarea>
 
-      });
-  </script>
+      <button class="submit-btn" type="submit">
+        Submit Resource
+      </button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <a class="back" href="admin.html">
+      ← Back to Admin Dashboard
+    </a>
+
+  </section>
+
+  <footer class="footer">
+    © 2026 Mayurshala | Education for Every Student
+  </footer>
+
+</main>
+
+<script>
+const category = document.getElementById("category");
+const pdfSection = document.getElementById("pdfSection");
+const mcqSection = document.getElementById("mcqSection");
+const imageSection = document.getElementById("imageSection");
+const streamSection = document.getElementById("streamSection");
+const pdfFile = document.getElementById("pdfFile");
+const imageFile = document.getElementById("imageFile");
+
+category.addEventListener("change", function() {
+
+  const value = this.value;
+
+  pdfSection.classList.toggle(
+    "hidden",
+    value === "News" || value === "MCQ" || value === "Images"
+  );
+
+  mcqSection.classList.toggle("hidden", value !== "MCQ");
+
+  imageSection.classList.toggle("hidden", value !== "Images");
+
+  streamSection.classList.toggle("hidden", value === "News" || value === "Images");
+
+});
+
+pdfFile.addEventListener("change", function() {
+  const file = this.files[0];
+
+  document.getElementById("pdfInfo").textContent =
+    file ? "Selected: " + file.name : "PDF file selection";
+});
+
+imageFile.addEventListener("change", function() {
+  const file = this.files[0];
+
+  document.getElementById("imageInfo").textContent =
+    file ? "Selected: " + file.name : "Image file selection";
+});
+
+document.getElementById("uploadForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const selectedCategory = category.value;
+
+  if (selectedCategory === "PYQ" || selectedCategory === "Notes") {
+    if (!pdfFile.files.length) {
+      alert("Please select a PDF file.");
+      return;
+    }
+
+    if (pdfFile.files[0].type !== "application/pdf") {
+      alert("Please select a valid PDF file.");
+      return;
+    }
+  }
+
+  if (selectedCategory === "Images" && !imageFile.files.length) {
+    alert("Please select an image.");
+    return;
+  }
+
+  if (selectedCategory === "MCQ" &&
+      (!document.getElementById("mcqQuestion").value.trim() ||
+       !document.getElementById("correctAnswer").value)) {
+    alert("Please enter the MCQ question and correct answer.");
+    return;
+  }
+
+  document.getElementById("message").textContent =
+    "Demo form submitted! Backend and cloud storage will be connected later.";
+
+});
+
+</script>
 
 </body>
 </html>
