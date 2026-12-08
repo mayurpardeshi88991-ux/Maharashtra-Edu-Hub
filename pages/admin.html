@@ -1,119 +1,295 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard | Maharashtra Edu Hub</title>
-  <link rel="stylesheet" href="../css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f0f4ff;
-    }
+<title>Admin Dashboard | Mayurshala</title>
+<link rel="stylesheet" href="../css/style.css">
 
-    .dashboard {
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .welcome {
-      background: #174ea6;
-      color: white;
-      padding: 25px;
-      border-radius: 12px;
-      margin-bottom: 25px;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #17345b;
+}
 
-    .welcome h2 {
-      margin-top: 0;
-    }
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px;
+}
 
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
 
-    .admin-card {
-      background: white;
-      padding: 25px 15px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 3px 12px #0001;
-    }
+.brand {
+  font-size: 25px;
+  font-weight: bold;
+  color: #123b70;
+}
 
-    .admin-card h3 {
-      color: #174ea6;
-    }
+.brand span {
+  color: #c99b36;
+}
 
-    .admin-card p {
-      color: #666;
-    }
+.topbar a {
+  text-decoration: none;
+  color: #174a7e;
+  font-weight: bold;
+}
 
-    .admin-card a {
-      display: inline-block;
-      background: #174ea6;
-      color: white;
-      padding: 11px 18px;
-      border-radius: 7px;
-      text-decoration: none;
-      margin-top: 8px;
-    }
+.welcome {
+  background: linear-gradient(120deg, #102f59, #087e83);
+  color: white;
+  padding: 30px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 22px #102f5925;
+}
 
-    .back {
-      display: inline-block;
-      margin-top: 25px;
-      color: #174ea6;
-      text-decoration: none;
-    }
-  </style>
+.welcome h1 {
+  margin: 0 0 10px;
+  font-size: 27px;
+}
+
+.welcome p {
+  margin: 7px 0;
+  line-height: 1.6;
+}
+
+.demo {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 12px;
+  background: #fff2d2;
+  color: #76520a;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.section-title {
+  margin: 28px 0 15px;
+  color: #123b70;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.admin-card {
+  background: white;
+  padding: 23px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #0000000b;
+  border: 1px solid #e6edf7;
+  transition: .2s;
+}
+
+.admin-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #00000012;
+}
+
+.card-icon {
+  font-size: 32px;
+}
+
+.admin-card h3 {
+  color: #174a7e;
+  margin: 12px 0 8px;
+}
+
+.admin-card p {
+  color: #68778c;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 43px;
+}
+
+.action {
+  display: inline-block;
+  background: #174a7e;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.action:hover {
+  background: #087e83;
+}
+
+.manage-box {
+  background: white;
+  padding: 22px;
+  margin-top: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #0000000b;
+}
+
+.manage-box p {
+  color: #68778c;
+  line-height: 1.6;
+}
+
+.manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.manage-actions button {
+  border: 0;
+  background: #e9f0fa;
+  color: #174a7e;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.manage-actions button:hover {
+  background: #d8e6f8;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 35px;
+  padding: 20px;
+  color: #718096;
+  font-size: 13px;
+}
+
+.footer a {
+  color: #174a7e;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media(max-width:600px) {
+  .dashboard {
+    padding: 15px;
+  }
+
+  .welcome {
+    padding: 23px;
+  }
+
+  .welcome h1 {
+    font-size: 23px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <main class="dashboard">
+<main class="dashboard">
 
-    <section class="welcome">
-      <h2>🎓 Admin Dashboard</h2>
-      <p>Welcome to Maharashtra Edu Hub!</p>
-      <p>Manage educational resources from here.</p>
-    </section>
+  <header class="topbar">
+    <div class="brand">Mayur<span>shala</span></div>
+    <a href="../index.html">← Student Website</a>
+  </header>
 
-    <section class="admin-grid">
+  <section class="welcome">
+    <h1>🎓 Admin Dashboard</h1>
+    <p>Welcome to Mayurshala Administration Panel.</p>
+    <p>Manage your educational resources from one place.</p>
+    <span class="demo">DEMO MODE — BACKEND NOT CONNECTED</span>
+  </section>
 
-      <div class="admin-card">
-        <h3>📄 PYQ Papers</h3>
-        <p>Manage previous year question papers.</p>
-        <a href="upload.html">Manage PYQ</a>
-      </div>
+  <h2 class="section-title">📂 Content Management</h2>
 
-      <div class="admin-card">
-        <h3>📚 Study Notes</h3>
-        <p>Manage chapter-wise study notes.</p>
-        <a href="upload.html">Manage Notes</a>
-      </div>
+  <section class="admin-grid">
 
-      <div class="admin-card">
-        <h3>📰 Board News</h3>
-        <p>Add timetable and board updates.</p>
-        <a href="upload.html">Manage News</a>
-      </div>
+    <div class="admin-card">
+      <div class="card-icon">📄</div>
+      <h3>Previous Year Papers</h3>
+      <p>Upload and manage Maharashtra Board PYQ papers.</p>
+      <a class="action" href="upload.html">Manage PYQ</a>
+    </div>
 
-      <div class="admin-card">
-        <h3>⚙️ Website</h3>
-        <p>Return to the student website.</p>
-        <a href="../index.html">Visit Website</a>
-      </div>
+    <div class="admin-card">
+      <div class="card-icon">📚</div>
+      <h3>Study Notes</h3>
+      <p>Manage SSC and HSC chapter-wise notes.</p>
+      <a class="action" href="upload.html">Manage Notes</a>
+    </div>
 
-    </section>
+    <div class="admin-card">
+      <div class="card-icon">❓</div>
+      <h3>MCQ Questions</h3>
+      <p>Manage subject-wise MCQ questions and answers.</p>
+      <a class="action" href="upload.html">Manage MCQs</a>
+    </div>
 
-    <a class="back" href="login.html">← Back to Login</a>
+    <div class="admin-card">
+      <div class="card-icon">📰</div>
+      <h3>Board News</h3>
+      <p>Add exam updates, timetable and announcements.</p>
+      <a class="action" href="upload.html">Manage News</a>
+    </div>
 
-  </main>
+    <div class="admin-card">
+      <div class="card-icon">🖼️</div>
+      <h3>Images</h3>
+      <p>Manage website banners and educational images.</p>
+      <a class="action" href="upload.html">Manage Images</a>
+    </div>
+
+    <div class="admin-card">
+      <div class="card-icon">⚙️</div>
+      <h3>Website</h3>
+      <p>Visit the public Mayurshala student website.</p>
+      <a class="action" href="../index.html">Visit Website</a>
+    </div>
+
+  </section>
+
+  <section class="manage-box">
+    <h2>🛠️ Manage Existing Content</h2>
+    <p>
+      Future backend integration ke baad yahan se uploaded content
+      edit aur delete kar paoge.
+    </p>
+
+    <div class="manage-actions">
+      <button type="button" onclick="demoMessage()">✏️ Edit Content</button>
+      <button type="button" onclick="demoMessage()">🗑️ Delete Content</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Mayurshala | Education for Every Student</p>
+    <a href="login.html">Logout / Back to Login</a>
+  </footer>
+
+</main>
+
+<script>
+function demoMessage() {
+  alert("Backend abhi connect nahi hai. Ye feature backend integration ke baad kaam karega.");
+}
+</script>
 
 </body>
 </html>
