@@ -30,18 +30,19 @@ function searchSite() {
         alert("No matching section found!");
     }
 }
-// DIWALI POPUP - FIXED EXPIRY
 
+// DIWALI POPUP - SAFE FIX
 const diwaliPopup = document.getElementById("diwaliPopup");
 const closeDiwali = document.getElementById("closeDiwali");
 
 const expiryTime = new Date("2026-11-09T23:59:00+05:30").getTime();
 
-if (Date.now() >= expiryTime) {
-  diwaliPopup.style.display = "none";
+if (diwaliPopup && Date.now() >= expiryTime) {
+    diwaliPopup.style.display = "none";
 }
 
-closeDiwali.addEventListener("click", function () {
-  diwaliPopup.style.display = "none";
-});
-
+if (closeDiwali && diwaliPopup) {
+    closeDiwali.addEventListener("click", function () {
+        diwaliPopup.style.display = "none";
+    });
+}
