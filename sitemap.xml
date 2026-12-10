@@ -1,25 +1,22 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
-    <loc>https://mayurpardeshi88991-ux.github.io/Maharashtra-Edu-Hub/</loc>
+    <loc>https://mayurpardeshi88991-ux.github.io/Mayur_shala/</loc>
   </url>
-
   <url>
-    <loc>https://mayurpardeshi88991-ux.github.io/Maharashtra-Edu-Hub/pages/pyq.html</loc>
+    <loc>https://mayurpardeshi88991-ux.github.io/Mayur_shala/pages/notes.html</loc>
   </url>
-
   <url>
-    <loc>https://mayurpardeshi88991-ux.github.io/Maharashtra-Edu-Hub/pages/notes.html</loc>
+    <loc>https://mayurpardeshi88991-ux.github.io/Mayur_shala/pages/pyq.html</loc>
   </url>
-
   <url>
-    <loc>https://mayurpardeshi88991-ux.github.io/Maharashtra-Edu-Hub/pages/news.html</loc>
+    <loc>https://mayurpardeshi88991-ux.github.io/Mayur_shala/pages/news.html</loc>
   </url>
-
   <url>
-    <loc>https://mayurpardeshi88991-ux.github.io/Maharashtra-Edu-Hub/pages/about.html</loc>
+    <loc>https://mayurpardeshi88991-ux.github.io/Mayur_shala/pages/about.html</loc>
   </url>
-
+  <url>
+    <loc>https://mayurpardeshi88991-ux.github.io/Mayur_shala/pages/contact.html</loc>
+  </url>
 </urlset>
