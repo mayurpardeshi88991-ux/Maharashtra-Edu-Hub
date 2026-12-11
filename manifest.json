@@ -1,0 +1,12 @@
+
+{
+  "name": "Mayurshala",
+  "short_name": "Mayurshala",
+  "description": "Education for Every Student",
+  "start_url": "/Mayur_shala/",
+  "scope": "/Mayur_shala/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1746a2"
+}
