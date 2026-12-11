@@ -46,3 +46,10 @@ if (closeDiwali && diwaliPopup) {
         diwaliPopup.style.display = "none";
     });
 }
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Mayur_shala/sw.js")
+      .then(() => console.log("Mayur Shala Service Worker registered"))
+      .catch((error) => console.error("Service Worker error:", error));
+  });
+}
